@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+    <title>Formulario de Notas</title>
+</head>
+<body>
+    <h1>Formulario de Notas</h1>
+    <form method="POST">
+        <label>Nota 1:</label><input type="number" name="nota1" min="10" max="70" required><br>
+        <label>Nota 2:</label><input type="number" name="nota2" min="10" max="70" required><br>
+        <label>Nota 3:</label><input type="number" name="nota3" min="10" max="70" required><br>
+        <label>Asistencia (%):</label><input type="number" name="asistencia" min="0" max="100" required><br>
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if promedio %}
+        <p>Promedio: {{ promedio }}</p>
+        <p>Estado: {{ estado }}</p>
+    {% endif %}
+    <a href="/">Volver al menú</a>
+</body>
+</html>

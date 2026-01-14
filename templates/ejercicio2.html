@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Nombres</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <div class="contenedor-formulario">
+        <form method="POST">
+            <label>Nombre 1:</label>
+            <input type="text" name="nombre1" required>
+            
+            <label>Nombre 2:</label>
+            <input type="text" name="nombre2" required>
+            
+            <label>Nombre 3:</label>
+            <input type="text" name="nombre3" required>
+            
+            <button type="submit" class="btn-enviar">Enviar</button>
+        </form>
+
+        {% if nombre %}
+            <div class="resultado">
+                <p>El nombre con mayor cantidad de caracteres es: <strong>{{ nombre }}</strong></p>
+                <p>El nombre tiene: <strong>{{ cantidad }}</strong> caracteres</p>
+            </div>
+        {% endif %}
+    </div>
+    <br>
+    <a href="/" class="btn-volver">Volver al Menú</a>
+</body>
+</html>
